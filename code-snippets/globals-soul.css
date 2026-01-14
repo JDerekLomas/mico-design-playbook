@@ -1,0 +1,177 @@
+/**
+ * Global CSS for "Design with Soul"
+ * Include this in your app/globals.css
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-paper-50 text-ink-700 font-body antialiased;
+  }
+
+  /* Warm selection highlight */
+  ::selection {
+    @apply bg-honey-200 text-ink-800;
+  }
+}
+
+@layer components {
+  /* Container with comfortable margins */
+  .container-wide {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  /* ========== STICKY NOTES ========== */
+  .sticky-note {
+    @apply relative p-5 shadow-lg;
+    font-family: var(--font-handwriting);
+  }
+
+  .sticky-note-yellow {
+    @apply sticky-note;
+    background: #FFF9C4;
+    color: #5D4E00;
+  }
+
+  .sticky-note-pink {
+    @apply sticky-note;
+    background: #FFCDD2;
+    color: #5D0000;
+  }
+
+  .sticky-note-green {
+    @apply sticky-note;
+    background: #C8E6C9;
+    color: #1B5E20;
+  }
+
+  .sticky-note-blue {
+    @apply sticky-note;
+    background: #BBDEFB;
+    color: #0D47A1;
+  }
+
+  /* ========== TAPE DECORATION ========== */
+  .tape {
+    @apply absolute w-16 h-5;
+    background: rgba(245, 245, 220, 0.8);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .tape-left {
+    @apply tape -top-2 left-4 -rotate-[8deg];
+  }
+
+  .tape-center {
+    @apply tape -top-2 left-1/2 -translate-x-1/2 rotate-3;
+  }
+
+  .tape-right {
+    @apply tape -top-2 right-4 rotate-[8deg];
+  }
+
+  /* ========== NOTEBOOK CARDS ========== */
+  .notebook-card {
+    background-image: linear-gradient(#E8D9C0 1px, transparent 1px);
+    background-size: 100% 24px;
+    background-position: 0 16px;
+  }
+
+  .notebook-card-margin {
+    @apply notebook-card pl-16 relative;
+  }
+
+  .notebook-card-margin::before {
+    content: '';
+    @apply absolute left-12 top-0 bottom-0 w-px bg-red-300/50;
+  }
+
+  /* ========== MARKER HIGHLIGHT ========== */
+  .marker-highlight {
+    @apply relative;
+  }
+
+  .marker-highlight::before {
+    content: '';
+    @apply absolute -skew-y-1 -rotate-1 bg-honey-200/70;
+    left: -4px;
+    right: -4px;
+    top: 2px;
+    bottom: 2px;
+    z-index: -1;
+  }
+
+  .marker-highlight-green::before {
+    @apply bg-forest-200/70;
+  }
+
+  .marker-highlight-pink::before {
+    @apply bg-pink-200/70;
+  }
+
+  /* ========== BUTTONS ========== */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-6 py-3 rounded-lg;
+    @apply bg-forest-500 text-white font-medium;
+    @apply hover:bg-forest-600 transition-colors;
+    @apply shadow-soft hover:shadow-soft-md;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply px-6 py-3 rounded-lg;
+    @apply bg-paper-200 text-ink-700 font-medium;
+    @apply border border-earth-200;
+    @apply hover:bg-paper-300 transition-colors;
+  }
+
+  /* ========== DECORATIVE ELEMENTS ========== */
+  .paw-print {
+    @apply text-earth-400 opacity-20 select-none pointer-events-none;
+  }
+
+  /* Organic card with slight shadow */
+  .card-organic {
+    @apply bg-paper-100 rounded-lg p-6;
+    @apply border border-earth-200/50;
+    @apply shadow-soft hover:shadow-soft-md;
+    @apply transition-all duration-300;
+  }
+
+  /* Paper texture overlay */
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  /* Dotted pattern background */
+  .dot-pattern {
+    background-image: radial-gradient(#5F5340 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+@layer utilities {
+  /* Subtle rotation utilities */
+  .rotate-subtle-left {
+    transform: rotate(-2deg);
+  }
+
+  .rotate-subtle-right {
+    transform: rotate(2deg);
+  }
+
+  /* Handwriting feel */
+  .font-handwriting {
+    font-family: var(--font-handwriting);
+  }
+}
